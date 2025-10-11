@@ -1,0 +1,1 @@
+import{Ob as i,Pb as s,kc as o,ob as n}from"./chunk-P4BE75PE.js";var a=class e{static \u0275fac=function(t){return new(t||e)};static \u0275cmp=n({type:e,selectors:[["app-setting"]],decls:2,vars:0,template:function(t,m){t&1&&(i(0,"p"),o(1," setting works! "),s())},encapsulation:2})};export{a as Setting};

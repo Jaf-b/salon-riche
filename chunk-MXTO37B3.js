@@ -1,0 +1,1 @@
+import{Ob as r,Pb as p,kc as n,ob as o}from"./chunk-P4BE75PE.js";var i=class t{static \u0275fac=function(e){return new(e||t)};static \u0275cmp=o({type:t,selectors:[["app-report"]],decls:2,vars:0,template:function(e,s){e&1&&(r(0,"p"),n(1," report works! "),p())},encapsulation:2})};export{i as Report};
