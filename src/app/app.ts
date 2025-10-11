@@ -8,7 +8,7 @@ import {AuthenticationStore} from './views/private/store/authentication-store';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Sidenav, Toolbar, MatDivider],
+  imports: [RouterOutlet],
   template: `
       <router-outlet />
   `,
