@@ -1,20 +1,23 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {Toolbar} from './shared/toolbar';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
+import {CommonModule} from '@angular/common';
+import {Windows} from '../../core/services/utilities/windows';
 
 @Component({
   selector: 'app-home',
   imports: [
     MatButtonModule,
     MatIconModule,
-    Toolbar
+    Toolbar,
+    CommonModule
   ],
   template: `
     <app-public-toolbar/>
-    <div class="max-width" id="acceuil">
-      <h1>Coiffure mixte d'exception pour <br>Monsieur ou Madame</h1>
+    <div class="max-width" id="acceuil" >
+      <h1 [ngStyle]="{'font-size': width>=720?'':'35px'}">Coiffure mixte d'exception pour <br>Monsieur ou Madame</h1>
       <p>Découvrez l'art capillaire sans distinction.
         Salon Riche accueille hommes et femmes dans un cadre
         raffiné pour des prestations sur-mesure qui r
@@ -65,5 +68,5 @@ font-size:60px;
   `
 })
 export default class LandingPage {
-
+  protected readonly width: number = inject(Windows).width()
 }

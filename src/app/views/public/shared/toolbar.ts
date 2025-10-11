@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {APP_NAME} from '../../../../constant-variable';
 import {MatDivider} from '@angular/material/divider';
 import {RouterLink} from '@angular/router';
+import {Windows} from '../../../core/services/utilities/windows';
 
 @Component({
   selector: 'app-public-toolbar',
@@ -22,23 +23,28 @@ import {RouterLink} from '@angular/router';
      <span >{{APP_NAME}}</span>
    </div>
       <span class="example-spacer"></span>
-      <div>
-        <ul>
-          <li><a>Acceuil</a></li>
-          <li><a>Services</a></li>
-          <li><a>A propos</a></li>
-          <li><a>Equipes</a></li>
-          <li><a>Contact</a></li>
-        </ul>
-      </div>
+      @if (width >= 720) {
+        <div>
+          <ul>
+            <li><a>Acceuil</a></li>
+            <li><a>Services</a></li>
+            <li><a>A propos</a></li>
+            <li><a>Equipes</a></li>
+            <li><a>Contact</a></li>
+          </ul>
+        </div>
+      }
+
       <span class="example-spacer"></span>
       <div>
-        <button mat-flat-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
-          Prendre rendez-vous
-        </button>
-        <button routerLink="/login" mat-stroked-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+        <button routerLink="/login" mat-flat-button="" class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
           Se Connecter
         </button>
+        @if (width >= 720) {
+        <button mat-stroked-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+          Prendre rendez-vous
+        </button>
+        }
       </div>
     </mat-toolbar>
     <mat-divider/>
@@ -87,4 +93,5 @@ import {RouterLink} from '@angular/router';
 export class Toolbar {
 
   protected readonly APP_NAME = APP_NAME;
+  protected readonly width = inject(Windows).width()
 }

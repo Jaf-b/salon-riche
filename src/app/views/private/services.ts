@@ -31,7 +31,7 @@ import {ServicesModel} from '../../core/models/services-model';
         <span class="title">Prestations</span>
         <span class="subtitle">gérer les prestations de chacun des vos employées en un seul clic</span>
       </div>
-      <button (click)="openDialog()" type="button" mat-flat-button style="border-radius: 5px">
+      <button (click)="openAddAndEditDialog()" type="button" mat-flat-button style="border-radius: 5px">
         <mat-icon>add</mat-icon>
         <span>Ajouter une prestation</span>
       </button>
@@ -42,7 +42,7 @@ import {ServicesModel} from '../../core/models/services-model';
           <mat-form-field style="width: 80%" appearance="outline">
             <mat-label>Recherche</mat-label>
             <input
-              type="text"
+              type="date"
               matInput
               placeholder="Rechercher un employée"
             />
@@ -59,43 +59,35 @@ import {ServicesModel} from '../../core/models/services-model';
       </form>
     </div>
     <div class="container3">
-      <mat-card appearance="outlined">
+      <mat-card class="mat-card" appearance="outlined">
         <div style="display: flex;align-items: center; padding: 0.5rem 0;gap:0.3rem">
           <mat-icon>content_cut</mat-icon>
           <span>Coiffure</span>
         </div>
         <mat-divider/>
         <br>
-        <mat-card-content>
+        <mat-card-content style="display:flex;gap:1rem;flex-direction: column;overflow: auto">
           @for (service of services(); track service.id) {
-            <div class="product-container">
-              <div class="mat-card" >
-                <div style="display: flex;justify-content: space-between">
-                  <h3>{{ service.name}}</h3>
-                  <div>
-                    <button matIconButton type="button">
-                      <mat-icon>edit</mat-icon>
-                    </button>
-                    <button matIconButton type="button">
-                      <mat-icon>delete</mat-icon>
-                    </button>
-                  </div>
-                </div>
-                <div style="display: grid;grid-template-columns: 25% 25% 25% 25% ;grid-template-rows: 50%;grid-gap: 1rem 1rem ">
-                  <div style="display: flex;flex-direction: column;justify-content: center;gap:0.5rem">
-                    <span style="color: green">{{service.price}}FC</span>
-                  </div>
-                  <div style="display: flex;flex-direction: column;justify-content: center;gap:0.5rem">
-                    <span>10000FC</span>
-                  </div>
+            <mat-card appearance="outlined" (click)="radioInput.checked = true">
+                <mat-card-content>
+                  <div style="display: flex;justify-content: space-between;align-items: center;gap:0.2rem">
+                    <div style="display: flex;gap:0.2rem;align-items: center">
+                      <input #radioInput type="radio" name="select">
+                      <span>{{ service.name }}</span>
+                    </div>
 
-                </div>
-              </div>
-            </div>
+                    <span style="display: flex;align-items: center;gap:0.1rem"><mat-icon>paid</mat-icon> {{ service.price }}</span>
+                    <div style="display: flex;align-items: center;gap:0.1rem">
+                      <mat-icon>schedule</mat-icon>
+                      <span>12h25</span>
+                    </div>
+                  </div>
+                </mat-card-content>
+            </mat-card>
           }
         </mat-card-content>
       </mat-card>
-      <mat-card appearance="outlined">
+      <mat-card class="mat-card" appearance="outlined">
         <div style="display: flex;align-items: center; padding: 0.3rem 0;gap:0.3rem">
           <mat-icon>content_cut</mat-icon>
           <span>Esthétique</span>
@@ -104,7 +96,7 @@ import {ServicesModel} from '../../core/models/services-model';
         <br>
         <mat-card-content>
           <div class="product-container">
-            <div class="mat-card" >
+            <div class="mat-card">
               <h3>Manucure</h3>
               <div style="display: flex;justify-content: space-between">
                 <span style="color: gray">soin des ongles</span>
@@ -117,7 +109,8 @@ import {ServicesModel} from '../../core/models/services-model';
                   </button>
                 </div>
               </div>
-              <div style="display: grid;grid-template-columns: 25% 25% 25% 25% ;grid-template-rows: 50%;grid-gap: 1rem 1rem ">
+              <div
+                style="display: grid;grid-template-columns: 25% 25% 25% 25% ;grid-template-rows: 50%;grid-gap: 1rem 1rem ">
                 <div style="display: flex;flex-direction: column;justify-content: center;gap:0.5rem">
                   <span style="color: green">15000FC</span>
                 </div>
@@ -140,8 +133,9 @@ import {ServicesModel} from '../../core/models/services-model';
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      mat-card{
+      .mat-card{
         min-height:200px;
+        height: 300px;
         padding:0.5rem;
       }
     }
@@ -161,15 +155,7 @@ import {ServicesModel} from '../../core/models/services-model';
         color:gray;
       }
     }
-    .product-container{
-      mat-card{
-        border-radius: 0;
-        padding:0.1rem;
-        margin: 0;
-        width: 100%;
-        height:fit-content;
-      }
-    }
+
     .FormContainer{
       margin: 1rem;
       padding: 1rem;
@@ -186,7 +172,7 @@ export class Services {
   private readonly store = inject(ServicesStore);
   services = this.store.services;
 
-  openDialog(): void {
+  openAddAndEditDialog(): void {
     const dialogRef = this.dialog.open(ProductDialog, {
       width: '35rem',
     }).afterClosed().subscribe(()=> this.store.getServices() );

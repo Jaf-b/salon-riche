@@ -49,7 +49,7 @@ import {JsonPipe} from '@angular/common';
         </div>
       </form>
     </div>
-    <mat-card appearance="outlined">
+    <mat-card appearance="outlined" style="overflow: auto">
         <div class="example-container mat-elevation-z8">
           <div class="example-table-container">
             <table

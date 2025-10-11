@@ -102,8 +102,7 @@ import {Authentication} from '../../core/services/authentication.service';
 export class Login {
   fb = inject(FormBuilder);
   protected readonly APP_NAME = APP_NAME;
-  isAuthenticated = inject(Authentication).isAuthenticated;
-  store = inject(AuthenticationStore)
+  protected readonly auth = inject(Authentication)
   LoginForm = this.fb.nonNullable.group({
     email : ['',[Validators.email,Validators.required]],
     password : ['',[Validators.required,Validators.minLength(8)]]
@@ -113,9 +112,7 @@ export class Login {
     this.LoginForm.markAsTouched()
     if(this.LoginForm.valid){
   const data= this.LoginForm.getRawValue()
-      this.store.login(data.email,data.password)
-      this.isAuthenticated = this.store.isAuthenticated();
-      console.log(this.isAuthenticated)
+      this.auth.login(data.email,data.password).then(()=>location.assign("/admin"));
     }
   }
 }

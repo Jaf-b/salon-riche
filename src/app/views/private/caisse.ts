@@ -28,7 +28,7 @@ import {MatSelect, MatSelectModule} from '@angular/material/select';
         <span>Nouvelle transaction </span>
       </button>
     </div>
-    <div class="container2">
+    <div class="container2" style="overflow: auto">
       <mat-card appearance="outlined" class="stat-card">
         <mat-card-content>
           <div style="display:flex;flex-direction: column;gap:1rem">
@@ -97,13 +97,9 @@ import {MatSelect, MatSelectModule} from '@angular/material/select';
           <span>Filtre</span>
         </div>
         <br>
-        <mat-card-content>
+        <mat-card-content style="flex-wrap: wrap;">
           <mat-form-field appearance="outline">
             <mat-label>Tous le types</mat-label>
-            <mat-select></mat-select>
-          </mat-form-field>
-          <mat-form-field appearance="outline">
-            <mat-label>Toutes les Modes</mat-label>
             <mat-select></mat-select>
           </mat-form-field>
           <mat-form-field appearance="outline">
@@ -118,7 +114,7 @@ import {MatSelect, MatSelectModule} from '@angular/material/select';
         </mat-card-content>
       </mat-card>
     </div>
-    <div class="container4">
+    <div class="container4" >
       <mat-card appearance="outlined">
         <mat-card-content>
           <div style="display: flex;flex-direction:column;gap: 1rem;justify-content: center;align-items: center;margin-top: 2.5rem">
@@ -163,6 +159,9 @@ import {MatSelect, MatSelectModule} from '@angular/material/select';
     .container3{
       mat-card{
         width:100%;
+        mat-form-field{
+          width:100%;
+        }
       }
     mat-card-content{
       display:flex;
@@ -171,6 +170,7 @@ import {MatSelect, MatSelectModule} from '@angular/material/select';
     }
     }
 .container4{
+  display: flex;
  mat-card{
    width: 100%;
    min-height: 200px;

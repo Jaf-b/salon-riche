@@ -2,25 +2,29 @@ import { Routes } from '@angular/router';
 import {APP_NAME} from '../constant-variable';
 import {inject} from '@angular/core';
 import {Authentication} from './core/services/authentication.service';
-import {AuthGuard} from '@angular/fire/auth-guard';
+import {AuthGuard, canActivate, redirectLoggedInTo, redirectUnauthorizedTo} from '@angular/fire/auth-guard';
+import Admin from './views/private/admin';
 
+const redirectToLogin = () => redirectUnauthorizedTo(['login']);
+const redirectToHome = () => redirectLoggedInTo(['admin']);
 export const routes: Routes = [
   {
     title: `${APP_NAME} | Home`,
     path: 'home',
-    canMatch : [()=>!AuthGuard],
+    ...canActivate(redirectToHome),
     loadComponent: () => import('./views/public/landing-page').then(m => m.default),
   },
   {
     title: `${APP_NAME} | Login`,
     path: 'login',
-    canMatch : [()=>!AuthGuard],
+    ...canActivate(redirectToHome),
     loadComponent: () => import('./views/public/login').then(m => m.Login),
 
   },
   {
-    path: '',
-    canMatch : [()=>AuthGuard],
+    path: 'admin',
+    loadComponent:()=> import('./views/private/admin').then(m=>m.default),
+    ...canActivate(redirectToLogin),
     children: [
       {
         title: `${APP_NAME} | Dashboard`,
@@ -66,17 +70,21 @@ export const routes: Routes = [
         path:'',
         pathMatch:'full',
         redirectTo: ()=>  'dashboard'
-      }
+      }, {
+        path:'**',
+        pathMatch:'full',
+        redirectTo: ()=> 'dashboard'
+      },
     ]
   },
   {
     path:'**',
     pathMatch:'full',
-    redirectTo: ()=> 'dashboard'
+    redirectTo: ()=> 'home'
   },
   {
     path:'',
     pathMatch:'full',
-    redirectTo: ()=>  'dashboard'
+    redirectTo: ()=>  'home'
   }
 ];

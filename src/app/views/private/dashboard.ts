@@ -20,7 +20,7 @@ import {MatDivider} from '@angular/material/divider';
     <span class="subtitle">vue d'ensemble de votre salon - le 27-09-2025</span>
   </div>
 </div>
-<div class="container2">
+<div class="container2" style="overflow: auto">
     <mat-card appearance="outlined" class="stat-card">
         <mat-card-content>
           <div style="display:flex;flex-direction: column;gap:1rem">
@@ -151,7 +151,6 @@ import {MatDivider} from '@angular/material/divider';
     padding:1rem;
     display:flex;
     gap:1rem;
-    justify-content: center;
   }
   .stat-card{
     width:230px;

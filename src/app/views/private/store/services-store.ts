@@ -6,8 +6,6 @@ import {ServiceGateway} from '../../../core/services/service-gateway';
 import {patchState, signalStore, withComputed, withHooks, withMethods, withState} from '@ngrx/signals';
 import {ServicesModel} from '../../../core/models/services-model';
 
-
-
 type ServicesState = {
   services: ServicesModel[];
 }

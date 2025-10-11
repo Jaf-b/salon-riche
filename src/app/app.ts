@@ -10,14 +10,7 @@ import {AuthenticationStore} from './views/private/store/authentication-store';
   selector: 'app-root',
   imports: [RouterOutlet, Sidenav, Toolbar, MatDivider],
   template: `
-    @if (!isAuthenticated()) {
       <router-outlet />
-    } @else {
-      <app-toolbar/>
-      <mat-divider/>
-      <app-sidenav/>
-    }
-
   `,
   styles: [],
 })
