@@ -1,0 +1,1 @@
+import{Ca as i,ga as t}from"./chunk-P4BE75PE.js";var n=class e{width=i(window.innerWidth);constructor(){let r=new ResizeObserver(o=>{let s=o[0].borderBoxSize;this.width.set(s[0].inlineSize)}).observe(document.body)}static \u0275fac=function(o){return new(o||e)};static \u0275prov=t({token:e,factory:e.\u0275fac,providedIn:"root"})};export{n as a};
